@@ -1,5 +1,9 @@
 package BeatrizRosa05.com.github.navigationbetweenscreen
 
+import BeatrizRosa05.com.github.navigationbetweenscreen.screens.LoginScreen
+import BeatrizRosa05.com.github.navigationbetweenscreen.screens.MenuScreen
+import BeatrizRosa05.com.github.navigationbetweenscreen.screens.PedidosScreen
+import BeatrizRosa05.com.github.navigationbetweenscreen.screens.PerfilScreen
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -12,6 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import BeatrizRosa05.com.github.navigationbetweenscreen.ui.theme.NavigationbetweenscreenTheme
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,7 +27,26 @@ class MainActivity : ComponentActivity() {
         setContent {
             NavigationbetweenscreenTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    val navController = rememberNavController()
 
+                    NavHost(
+                        navController = navController,
+                        startDestination = "login",
+                    ) {
+                        composable(route = "login") {
+                            LoginScreen(modifier = Modifier.padding(innerPadding), navController)
+                        }
+                        composable(route = "menu") {
+                            MenuScreen(modifier = Modifier.padding(innerPadding), navController)
+                        }
+                        composable(route = "pedidos") {
+                            PedidosScreen(modifier = Modifier.padding(innerPadding), navController)
+                        }
+                        composable(route = "perfil") {
+                            PerfilScreen(modifier = Modifier.padding(innerPadding), navController)
+                        }
+
+                    }
                 }
             }
         }

@@ -15,10 +15,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 
 //@Composable -> Diz que minha classe vai usar as coisas do componente Composer
 @Composable
-fun LoginScreen(modifier : Modifier = Modifier){
+fun LoginScreen(modifier : Modifier = Modifier,navController: NavController){
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -33,7 +34,7 @@ fun LoginScreen(modifier : Modifier = Modifier){
             color = Color.White
         )
         Button(
-            onClick = { },
+            onClick = { navController.navigate("login") },
             colors = ButtonDefaults.buttonColors(Color.White),
             modifier = Modifier.align(Alignment.Center)
         ) {
